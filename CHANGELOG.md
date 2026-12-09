@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/rudderlabs/rudder-cli-action/compare/rudder-cli-action-v1.5.0...rudder-cli-action-v2.0.0) (2026-12-09)
+
+
+### ⚠ BREAKING CHANGES
+
+* cli_version now defaults to v2.0.0 instead of v0.14.0. validate, apply and transformations-test fail on a variant whose discriminator is not marked required: true. Set cli_version to keep the old CLI.
+
+### Features
+
+* default to rudder-cli v2.0.0 ([35fb387](https://github.com/rudderlabs/rudder-cli-action/commit/35fb387a4890f545180df54dbe87bf7ca5ff0ee8))
+
 ## [1.5.0](https://github.com/rudderlabs/rudder-cli-action/compare/rudder-cli-action-v1.4.0...rudder-cli-action-v1.5.0) (2026-04-20)
 
 
