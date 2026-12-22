@@ -1,0 +1,43 @@
+# Throwaway check for a content review. Do not merge.
+name: "Throwaway: run the action"
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        cli_version: [v2.0.0, v2.2.0]
+    env:
+      # validate makes no API call, so a placeholder satisfies the action's presence check.
+      RUDDERSTACK_ACCESS_TOKEN: not-a-real-token
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Valid project passes
+        uses: ./
+        with:
+          location: test-fixtures/valid
+          mode: validate
+          cli_version: ${{ matrix.cli_version }}
+      - name: Invalid project fails
+        id: invalid
+        continue-on-error: true
+        uses: ./
+        with:
+          location: test-fixtures/invalid
+          mode: validate
+          cli_version: ${{ matrix.cli_version }}
+      - name: The invalid project must have failed
+        env:
+          OUTCOME: ${{ steps.invalid.outcome }}
+        run: test "$OUTCOME" = "failure"
