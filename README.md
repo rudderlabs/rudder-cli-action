@@ -36,7 +36,7 @@ jobs:
       - name: Validate Project Files
         uses: rudderlabs/rudder-cli-action@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           mode: "validate"
@@ -50,7 +50,7 @@ jobs:
       - name: Apply Project Files
         uses: rudderlabs/rudder-cli-action@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           mode: "apply"
@@ -128,7 +128,7 @@ jobs:
       - name: Test All Transformations
         uses: rudderlabs/rudder-cli-action/transformations-test@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           scope: "all"
@@ -177,7 +177,7 @@ jobs:
       - name: Validate Project
         uses: rudderlabs/rudder-cli-action@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           mode: "validate"
@@ -190,7 +190,7 @@ jobs:
       - name: Test All Transformations
         uses: rudderlabs/rudder-cli-action/transformations-test@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           scope: "all"
@@ -204,7 +204,7 @@ jobs:
       - name: Test Modified Transformations
         uses: rudderlabs/rudder-cli-action/transformations-test@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           scope: "modified"
@@ -219,7 +219,7 @@ jobs:
       - name: Apply Changes
         uses: rudderlabs/rudder-cli-action@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           mode: "apply"
@@ -251,7 +251,7 @@ jobs:
       - name: Test Modified Transformations
         uses: rudderlabs/rudder-cli-action/transformations-test@<version>
         env:
-          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDER_ACCESS_TOKEN }}
+          RUDDERSTACK_ACCESS_TOKEN: ${{ secrets.RUDDERSTACK_ACCESS_TOKEN }}
         with:
           location: "project/"
           scope: "modified"
